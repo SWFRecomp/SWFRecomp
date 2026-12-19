@@ -191,6 +191,8 @@ namespace SWFRecomp
 		std::stringstream cxform_data;
 		size_t current_cxform;
 		
+		std::vector<std::vector<u16>> code_tables;
+		
 		TESStesselator* tess;
 		
 		u8* jpeg_tables;

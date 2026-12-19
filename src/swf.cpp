@@ -1476,7 +1476,16 @@ namespace SWFRecomp
 				char* glyph_table = cur_pos;
 				
 				u8* code_table_u8 = ((u8*) offset_table) + code_table_offset;
-				u16* code_table = (u16*) code_table_u8;
+				u16* code_table_u16 = (u16*) code_table_u8;
+				
+				code_tables.push_back(vector<u16>());
+				vector<u16>& codes = code_tables.back();
+				
+				for (int i = 0; i < num_glyphs; ++i)
+				{
+					codes.push_back(wide_codes ? code_table_u16[i] : code_table_u8[i]);
+				}
+				
 				cur_pos = ((char*) code_table_u8) + (wide_codes + 1)*num_glyphs;
 				
 				if (has_layout)
