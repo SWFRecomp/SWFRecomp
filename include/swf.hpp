@@ -191,15 +191,15 @@ namespace SWFRecomp
 		std::stringstream cxform_data;
 		size_t current_cxform;
 		
-		std::vector<std::vector<u16>> code_tables;
-		
 		TESStesselator* tess;
 		
 		u8* jpeg_tables;
 		size_t jpeg_tables_size;
 		
-		std::unordered_map<u16, size_t> char_id_to_bitmap_id;
+		std::map<u16, size_t> char_id_to_bitmap_id;
 		std::vector<Vertex> bitmap_sizes;
+		
+		std::unordered_map<u16, std::vector<u16>> char_id_to_code_table;
 		
 		std::vector<ExportedAsset> assets;
 		
@@ -216,6 +216,7 @@ namespace SWFRecomp
 		void parseAllTags(Context& context);
 		void closeSWF(Context& context);
 		void interpretTag(Context& context, SWFTag& tag);
+		void recompileFonts(Context& context);
 		void recompileBitmapIds(Context& context);
 		void recompileMatrix(MATRIX matrix, std::stringstream& out);
 		FillStyle* parseFillStyles(u16 fill_style_count);

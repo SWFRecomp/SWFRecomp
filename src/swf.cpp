@@ -31,6 +31,8 @@
 
 using std::to_string;
 
+using std::unordered_map;
+
 using std::ifstream;
 using std::ios_base;
 using std::endl;
@@ -253,6 +255,7 @@ namespace SWFRecomp
 		
 		context.tag_main << "#include <recomp.h>" << endl << endl
 				 << "#include <out.h>" << endl
+				 << "#include <script_decls.h>" << endl
 				 << "#include \"draws.h\"" << endl << endl
 				 << "void frame_" << to_string(next_frame_i) << "(SWFAppContext* app_context)" << endl
 				 << "{" << endl;
@@ -564,13 +567,13 @@ namespace SWFRecomp
 		if (assets.size() > 0)
 		{
 			context.constants_header << endl << endl
-									 << "extern u16 exported_char_ids[" << to_string(assets.size()) << "];";
+									 << "extern u32 exported_char_ids[" << to_string(assets.size()) << "];";
 			
 			context.constants_header << endl << endl
 									 << "extern u32 exported_string_ids[" << to_string(assets.size()) << "];";
 			
 			context.constants << endl << endl
-						  << "u16 exported_char_ids[] =" << endl
+						  << "u32 exported_char_ids[] =" << endl
 						  << "{" << endl;
 			
 			for (size_t i = 0; i < assets.size(); ++i)
@@ -595,13 +598,13 @@ namespace SWFRecomp
 		else
 		{
 			context.constants_header << endl << endl
-									 << "extern u16* exported_char_ids;";
+									 << "extern u32* exported_char_ids;";
 			
 			context.constants_header << endl << endl
 									 << "extern u32* exported_string_ids;";
 			
 			context.constants << endl << endl
-							  << "u16* exported_char_ids = NULL;";
+							  << "u32* exported_char_ids = NULL;";
 			
 			context.constants << endl << endl
 							  << "u32* exported_string_ids = NULL;";
@@ -615,6 +618,7 @@ namespace SWFRecomp
 		action.recompileStringTable(context);
 		action.recompileFunctionTable(context);
 		
+		recompileFonts(context);
 		recompileBitmapIds(context);
 		
 		context.out_script_header.close();
@@ -1478,8 +1482,8 @@ namespace SWFRecomp
 				u8* code_table_u8 = ((u8*) offset_table) + code_table_offset;
 				u16* code_table_u16 = (u16*) code_table_u8;
 				
-				code_tables.push_back(vector<u16>());
-				vector<u16>& codes = code_tables.back();
+				char_id_to_code_table[font_id] = vector<u16>();
+				vector<u16>& codes = char_id_to_code_table[font_id];
 				
 				for (int i = 0; i < num_glyphs; ++i)
 				{
@@ -1542,6 +1546,8 @@ namespace SWFRecomp
 				}
 				
 				cur_pos = last_pos;
+				
+				context.tag_main << "\t" << "tagDefineFont(app_context, " << font_id << ", code_table_" << font_id << ");" << endl;
 				
 				break;
 			}
@@ -1681,21 +1687,38 @@ namespace SWFRecomp
 		return (u8) (start + t*diff);
 	}
 	
+	void SWF::recompileFonts(Context& context)
+	{
+		for (const auto& [id, t] : char_id_to_code_table)
+		{
+			context.out_script_decls << endl << "extern u16 code_table_" << id << "[" << to_string(t.size()) << "];";
+			context.out_script_defs << endl << "u16 code_table_" << id << "[" << to_string(t.size()) << "] =" << endl
+									<< "{";
+			
+			for (const u16 c : t)
+			{
+				context.out_script_defs << endl << "\t" << to_string(c) << ",";
+			}
+			
+			context.out_script_defs << endl << "};";
+		}
+	}
+	
 	void SWF::recompileBitmapIds(Context& context)
 	{
 		if (char_id_to_bitmap_id.size() == 0)
 		{
-			context.out_script_decls << endl << "extern u16* bitmap_char_ids;";
-			context.out_script_defs << endl << "u16* bitmap_char_ids = NULL;";
+			context.out_script_decls << endl << "extern u32* bitmap_char_ids;";
+			context.out_script_defs << endl << "u32* bitmap_char_ids = NULL;";
 			
-			context.out_script_decls << endl << "extern u16* bitmap_ids;";
-			context.out_script_defs << endl << "u16* bitmap_ids = NULL;";
+			context.out_script_decls << endl << "extern u32* bitmap_ids;";
+			context.out_script_defs << endl << "u32* bitmap_ids = NULL;";
 		}
 		
 		else
 		{
-			context.out_script_decls << endl << "extern u16 bitmap_char_ids[" << char_id_to_bitmap_id.size() << "];";
-			context.out_script_defs << endl << "u16 bitmap_char_ids[" << to_string(char_id_to_bitmap_id.size()) << "] =" << endl;
+			context.out_script_decls << endl << "extern u32 bitmap_char_ids[" << char_id_to_bitmap_id.size() << "];";
+			context.out_script_defs << endl << "u32 bitmap_char_ids[" << to_string(char_id_to_bitmap_id.size()) << "] =" << endl;
 			
 			context.out_script_defs << "{" << endl;
 			
@@ -1706,8 +1729,8 @@ namespace SWFRecomp
 			
 			context.out_script_defs << "};";
 			
-			context.out_script_decls << endl << "extern u16 bitmap_ids[" << char_id_to_bitmap_id.size() << "];";
-			context.out_script_defs << endl << "u16 bitmap_ids[" << to_string(char_id_to_bitmap_id.size()) << "] =" << endl;
+			context.out_script_decls << endl << "extern u32 bitmap_ids[" << char_id_to_bitmap_id.size() << "];";
+			context.out_script_defs << endl << "u32 bitmap_ids[" << to_string(char_id_to_bitmap_id.size()) << "] =" << endl;
 			
 			context.out_script_defs << "{" << endl;
 			
