@@ -1547,7 +1547,7 @@ namespace SWFRecomp
 				
 				cur_pos = last_pos;
 				
-				context.tag_main << "\t" << "tagDefineFont(app_context, " << font_id << ", code_table_" << font_id << ");" << endl;
+				context.tag_main << "\t" << "tagDefineFont(app_context, " << font_id << ", " << num_glyphs << ", code_table_" << font_id << ");" << endl;
 				
 				break;
 			}
