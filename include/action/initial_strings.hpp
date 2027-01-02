@@ -27,6 +27,7 @@ const char* initial_strings[] =
 	"greenOffset",
 	"blueOffset",
 	"alphaOffset",
+	"recompTextFieldSetNewFormat",
 	"embedFonts",
 	"recompFont",
 	"multiline",
