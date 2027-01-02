@@ -767,13 +767,19 @@ namespace SWFRecomp
 				char_id_to_bitmap_id[char_id] = current_bitmap;
 				
 				context.tag_init << endl
-						 << "\tdefineBitmap("
-						 << "app_context, "
-						 << to_string(4*bitmap_start) << ", "
-						 << to_string(4*(current_bitmap_pixel - bitmap_start)) << ", "
-						 << to_string(w) << ", "
-						 << to_string(h)
-						 << ");";
+								 << "\tdefineBitmap("
+								 << "app_context, "
+								 << to_string(4*bitmap_start) << ", "
+								 << to_string(4*(current_bitmap_pixel - bitmap_start)) << ", "
+								 << to_string(w) << ", "
+								 << to_string(h)
+								 << ");";
+				
+				context.tag_main << "\tdefineBitmapChar("
+								 << "app_context, "
+								 << to_string(char_id) << ", "
+								 << to_string(current_bitmap)
+								 << ");" << endl;
 				
 				current_bitmap += 1;
 				
@@ -1204,13 +1210,19 @@ namespace SWFRecomp
 				char_id_to_bitmap_id[char_id] = current_bitmap;
 				
 				context.tag_init << endl
-						 << "\tdefineBitmap("
-						 << "app_context, "
-						 << to_string(4*bitmap_start) << ", "
-						 << to_string(4*(current_bitmap_pixel - bitmap_start)) << ", "
-						 << to_string(width) << ", "
-						 << to_string(height)
-						 << ");";
+								 << "\tdefineBitmap("
+								 << "app_context, "
+								 << to_string(4*bitmap_start) << ", "
+								 << to_string(4*(current_bitmap_pixel - bitmap_start)) << ", "
+								 << to_string(width) << ", "
+								 << to_string(height)
+								 << ");";
+				
+				context.tag_main << "\tdefineBitmapChar("
+								 << "app_context, "
+								 << to_string(char_id) << ", "
+								 << to_string(current_bitmap)
+								 << ");" << endl;
 				
 				current_bitmap += 1;
 				
@@ -1290,13 +1302,19 @@ namespace SWFRecomp
 				char_id_to_bitmap_id[char_id] = current_bitmap;
 				
 				context.tag_init << endl
-						 << "\tdefineBitmap("
-						 << "app_context, "
-						 << to_string(4*bitmap_start) << ", "
-						 << to_string(4*(current_bitmap_pixel - bitmap_start)) << ", "
-						 << to_string(w) << ", "
-						 << to_string(h)
-						 << ");";
+								 << "\tdefineBitmap("
+								 << "app_context, "
+								 << to_string(4*bitmap_start) << ", "
+								 << to_string(4*(current_bitmap_pixel - bitmap_start)) << ", "
+								 << to_string(w) << ", "
+								 << to_string(h)
+								 << ");";
+				
+				context.tag_main << "\tdefineBitmapChar("
+								 << "app_context, "
+								 << to_string(char_id) << ", "
+								 << to_string(current_bitmap)
+								 << ");" << endl;
 				
 				current_bitmap += 1;
 				
@@ -1424,13 +1442,19 @@ namespace SWFRecomp
 				char_id_to_bitmap_id[char_id] = current_bitmap;
 				
 				context.tag_init << endl
-						 << "\tdefineBitmap("
-						 << "app_context, "
-						 << to_string(4*bitmap_start) << ", "
-						 << to_string(4*(current_bitmap_pixel - bitmap_start)) << ", "
-						 << to_string(width) << ", "
-						 << to_string(height)
-						 << ");";
+								 << "\tdefineBitmap("
+								 << "app_context, "
+								 << to_string(4*bitmap_start) << ", "
+								 << to_string(4*(current_bitmap_pixel - bitmap_start)) << ", "
+								 << to_string(width) << ", "
+								 << to_string(height)
+								 << ");";
+				
+				context.tag_main << "\tdefineBitmapChar("
+								 << "app_context, "
+								 << to_string(char_id) << ", "
+								 << to_string(current_bitmap)
+								 << ");" << endl;
 				
 				current_bitmap += 1;
 				
